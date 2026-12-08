@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap');
+
+/* ---------- Tokens ---------- */
+:root {
+  --mint: #8fd1b8;
+  --ink: #0e1b17;
+  --night: #0f1815;
+  --panel: #17251f;
+  --line: #2a3d35;
+  --text: #e8f3ee;
+  --muted: #9db5ab;
+  --coral: #ff6a4d;
+  --danger: #ff9b8a;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  background: var(--night);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ---------- Shared pieces (reused by Dashboard etc.) ---------- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--mint);
+  color: var(--ink);
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), box-shadow 0.2s, background 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(143, 209, 184, 0.28);
+}
+.btn:active { transform: translateY(0) scale(0.98); }
+
+.link {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.link:hover { color: #fff; }
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 155, 138, 0.1);
+  color: var(--danger);
+  font-size: 0.95rem;
+  animation: shake 0.4s var(--ease);
+}
+
+:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+
+/* ---------- Login page ---------- */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: var(--night);
+}
+
+/* Left: pitch with the scanning QR code */
+.auth-pitch {
+  background: var(--mint);
+  color: var(--ink);
+  padding: clamp(32px, 6vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* The QR code: drawn with an inline SVG, plus a scan line that sweeps down it */
+.auth-pitch::before {
+  content: '';
+  width: 150px;
+  height: 150px;
+  padding: 14px;
+  box-sizing: content-box;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  background-color: #f3fbf7;
+  background-repeat: no-repeat;
+  background-size: 100% 44px, 100% 100%;
+  background-origin: padding-box, content-box;
+  background-clip: padding-box;
+  background-position: 0 -44px, 0 0;
+  background-image:
+    linear-gradient(180deg, rgba(255, 106, 77, 0) 0%, rgba(255, 106, 77, 0.35) 85%, var(--coral) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Cg fill='%230e1b17'%3E%3Cpath fill-rule='evenodd' d='M0 0h7v7H0zM1 1v5h5V1zM14 0h7v7h-7zM15 1v5h5V1zM0 14h7v7H0zM1 15v5h5v-5z'/%3E%3Cpath d='M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z'/%3E%3Cpath d='M9 0h2v1H9zM12 1h1v2h-1zM8 2h2v1H8zM10 3h2v1h-2zM9 5h1v2H9zM11 5h2v1h-2zM13 4h1v2h-1zM8 7h1v1H8zM10 8h3v1h-3zM0 8h2v1H0zM3 8h1v1H3zM5 8h2v1H5zM0 10h1v2H0zM2 10h2v1H2zM5 9h1v3H5zM7 10h2v1H7zM14 8h1v1h-1zM16 8h2v1h-2zM19 8h2v1h-2zM12 10h1v2h-1zM14 10h3v1h-3zM18 10h1v2h-1zM20 9h1v2h-1zM8 12h2v1H8zM11 13h1v2h-1zM14 12h2v1h-2zM17 12h1v2h-1zM19 12h2v1h-2zM9 15h1v2h-1zM12 14h2v1h-2zM15 14h1v3h-1zM17 15h2v1h-2zM20 14h1v2h-1zM8 18h2v1H8zM11 17h1v3h-1zM13 18h2v1h-2zM16 18h1v2h-1zM18 17h1v1h-1zM19 19h2v1h-2zM9 20h1v1H9zM14 20h2v1h-2zM18 20h1v1h-1z'/%3E%3C/g%3E%3C/svg%3E");
+  box-shadow: 0 18px 40px rgba(14, 27, 23, 0.22);
+  animation: scan 3s ease-in-out 0.6s infinite;
+}
+
+.auth-pitch h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  animation: rise 0.8s var(--ease) 0.1s both;
+}
+
+.auth-pitch p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1.15rem;
+  color: #1f3d33;
+  animation: rise 0.8s var(--ease) 0.25s both;
+}
+
+/* Right: the form */
+.auth-form {
+  place-self: center;
+  width: min(440px, calc(100% - 48px));
+  margin: 32px 0;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  animation: card-in 0.7s var(--ease) 0.2s both;
+}
+
+.auth-form h2 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-form label {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+  animation: field-in 0.4s var(--ease) both;
+}
+
+.auth-form input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.auth-form input:hover { border-color: #3d5a4e; }
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px rgba(143, 209, 184, 0.18);
+}
+
+.auth-form .btn { width: 100%; margin-top: 4px; }
+.auth-form .link { width: 100%; text-align: center; }
+
+/* ---------- Animations ---------- */
+@keyframes scan {
+  0%   { background-position: 0 -44px, 0 0; }
+  60%  { background-position: 0 178px, 0 0; }
+  100% { background-position: 0 178px, 0 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateX(32px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes field-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-pitch { padding: 40px 24px; }
+  .auth-pitch::before { width: 96px; height: 96px; padding: 10px; background-size: 100% 32px, 100% 100%; }
+  @keyframes scan {
+    0%   { background-position: 0 -32px, 0 0; }
+    60%  { background-position: 0 116px, 0 0; }
+    100% { background-position: 0 116px, 0 0; }
+  }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
