@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.guest {
+  --ink: #0b2530;
+  --deep: #0e3b4a;
+  --teal: #14b8a6;
+  --teal-dark: #0b7f8f;
+  --sand: #fbbf77;
+  --text: #0f2530;
+  --muted: #5b7380;
+  --line: #dbe6ea;
+  --danger: #dc2626;
+
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: #eef5f7;
+  box-sizing: border-box;
+}
+
+.guest *,
+.guest *::before,
+.guest *::after {
+  box-sizing: border-box;
+}
+
+.guest p { margin: 0; }
+
+/* ---------- Hero ---------- */
+.guest .guest-hero {
+  padding: 2.5rem 1.25rem 6rem;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(40rem 24rem at 0% -20%, rgba(20, 184, 166, 0.4), transparent 60%),
+    radial-gradient(34rem 22rem at 100% 120%, rgba(56, 189, 248, 0.3), transparent 60%),
+    radial-gradient(20rem 16rem at 85% -10%, rgba(251, 191, 119, 0.22), transparent 60%),
+    linear-gradient(160deg, rgba(11, 37, 48, 0.86), rgba(14, 59, 74, 0.68)),
+    /* photo: public/images/hotel-bg.jpg */
+    url('/images/hotel-bg.jpg') center / cover no-repeat,
+    linear-gradient(160deg, var(--ink), var(--deep));
+}
+
+.guest .guest-room {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.guest .guest-hero h1 {
+  margin: 1rem auto 0.5rem;
+  max-width: 22rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.guest .guest-hero p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.02rem;
+}
+
+/* ---------- Body ---------- */
+.guest .guest-body {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 30rem;
+  margin: -4rem auto 0;
+  padding: 0 1rem 3rem;
+}
+
+.guest .card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 40px -28px rgba(11, 37, 48, 0.55);
+}
+
+.guest .card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Segmented control ---------- */
+.guest .seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  background: #e3edf0;
+  border-radius: 12px;
+}
+
+.guest .seg button {
+  padding: 0.7rem 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.guest .seg button.on {
+  color: var(--deep);
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(11, 37, 48, 0.14);
+}
+
+/* ---------- Quick picks ---------- */
+.guest .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.guest .chips button {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.guest .chips button:hover { background: rgba(20, 184, 166, 0.18); }
+
+/* ---------- Inputs ---------- */
+.guest textarea,
+.guest input:not([type='checkbox']) {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS zooming on focus */
+  font-weight: 500;
+  color: var(--text);
+  background: #f6fafb;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.guest textarea::placeholder,
+.guest input::placeholder { color: #9bb0ba; }
+
+.guest textarea:focus,
+.guest input:not([type='checkbox']):focus {
+  background: #fff;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.18);
+}
+
+.guest .count {
+  margin-top: -0.55rem;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+.guest .btn {
+  display: block;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--teal), #0ea5b7);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -8px rgba(20, 184, 166, 0.7);
+  transition: filter 0.12s, transform 0.12s;
+}
+.guest .btn:hover:not(:disabled) { filter: brightness(1.07); }
+.guest .btn:active:not(:disabled) { transform: translateY(1px); }
+.guest .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.guest .btn.solid {
+  background: var(--deep);
+  box-shadow: 0 10px 20px -10px rgba(14, 59, 74, 0.8);
+}
+
+.guest button:focus-visible,
+.guest a:focus-visible {
+  outline: 3px solid rgba(20, 184, 166, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- Stars ---------- */
+.guest .stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.guest .stars button {
+  padding: 0.1rem 0.2rem;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: #d3e0e5;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.12s, color 0.12s;
+}
+.guest .stars button.on { color: #f59e0b; }
+.guest .stars button:hover { transform: scale(1.12); }
+
+.guest .stars-label {
+  margin-top: -0.4rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.guest .check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+.guest .check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--teal);
+}
+
+/* ---------- Messages ---------- */
+.guest .ok {
+  padding: 0.75rem 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+}
+
+.guest .error {
+  padding: 0.75rem 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--danger);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+}
+
+/* ---------- Loading / error screens ---------- */
+.guest .guest-state {
+  display: grid;
+  place-items: center;
+  gap: 0.9rem;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #fff;
+  background:
+    linear-gradient(160deg, rgba(11, 37, 48, 0.9), rgba(14, 59, 74, 0.75)),
+    url('/images/hotel-bg.jpg') center / cover no-repeat,
+    linear-gradient(160deg, var(--ink), var(--deep));
+  align-content: center;
+}
+.guest .guest-state h1 {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.8rem;
+}
+.guest .guest-state p { color: rgba(255, 255, 255, 0.82); max-width: 22rem; }
+.guest .guest-state .error { color: #fecaca; background: rgba(220, 38, 38, 0.18); border-color: rgba(254, 202, 202, 0.4); }
+
+.guest .guest-spinner {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: guest-spin 0.8s linear infinite;
+}
+@keyframes guest-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .guest * { transition: none !important; }
+  .guest .guest-spinner { animation-duration: 2.5s; }
+}
